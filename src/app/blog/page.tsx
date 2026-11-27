@@ -13,7 +13,7 @@ import { safeHref, safeId } from "@/lib/buttons";
 import { seoMetadata } from "@/lib/seo";
 
 // Pick up posts published from the admin dashboard (saving there refreshes this immediately).
-export const revalidate = 60;
+export const revalidate = 86400;
 
 // Title, description, keywords and share image from the admin (Edit blog page → SEO); empty fields keep the site defaults.
 export async function generateMetadata(): Promise<Metadata> {

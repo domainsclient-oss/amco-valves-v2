@@ -10,8 +10,10 @@ import { Toaster } from "@/components/ui/toaster";
 import { getHomeContent } from "@/lib/home-content";
 import { seoMetadata } from "@/lib/seo";
 
-// Re-check the admin-edited content at most once a minute (saving from /admin refreshes it immediately).
-export const revalidate = 60;
+// Saving from /admin refreshes the page immediately (on-demand revalidation); the daily
+// revalidate is only a safety net. Keep it long: short intervals re-render every page on the
+// server and quickly use up the Vercel Hobby CPU / ISR limits.
+export const revalidate = 86400;
 
 // Title, description, keywords and share image from the admin (SEO); empty fields keep the site defaults.
 export async function generateMetadata() {

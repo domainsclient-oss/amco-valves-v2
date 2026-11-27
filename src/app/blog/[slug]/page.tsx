@@ -10,7 +10,13 @@ import { blogImageUrl, formatBlogDate, getPublishedBlogPost } from "@/lib/blog";
 import { seoMetadata } from "@/lib/seo";
 
 // Posts are written in the admin dashboard; saving there refreshes the page immediately.
-export const revalidate = 60;
+export const revalidate = 86400;
+
+// Each post is rendered on its first visit and then served from the cache (ISR)
+// instead of being server-rendered on every request.
+export function generateStaticParams(): { slug: string }[] {
+  return [];
+}
 
 type PageProps = { params: Promise<{ slug: string }> };
 

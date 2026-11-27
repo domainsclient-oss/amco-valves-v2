@@ -470,7 +470,7 @@ export function resolveArticleContent<T>(defaults: T, saved: unknown): T {
  */
 export async function isArticlePublished(slug: string): Promise<boolean> {
   const doc = await getRestDoc(`${HOME_CONTENT_COLLECTION}/${articleContentDocId(slug)}`, {
-    revalidate: 60,
+    revalidate: 86400,
     tags: [BLOG_TAG],
   });
   return doc?.data.status !== "draft";
@@ -479,7 +479,7 @@ export async function isArticlePublished(slug: string): Promise<boolean> {
 /** Reads an original article's saved text (if any) merged onto its defaults. Never throws. */
 export async function getArticleContent<T>(slug: string, defaults: T): Promise<T> {
   const doc = await getRestDoc(`${HOME_CONTENT_COLLECTION}/${articleContentDocId(slug)}`, {
-    revalidate: 60,
+    revalidate: 86400,
     tags: [BLOG_TAG],
   });
   return doc ? resolveArticleContent(defaults, doc.data) : defaults;

@@ -67,7 +67,7 @@ export function toProductTaxonomy(raw: unknown): ProductTaxonomy {
 }
 
 export async function getProductTaxonomy(): Promise<ProductTaxonomy> {
-  const doc = await getRestDoc(`${HOME_CONTENT_COLLECTION}/${PRODUCT_TAXONOMY_DOC}`, { revalidate: 60, tags: [PRODUCT_TAXONOMY_TAG] });
+  const doc = await getRestDoc(`${HOME_CONTENT_COLLECTION}/${PRODUCT_TAXONOMY_DOC}`, { revalidate: 86400, tags: [PRODUCT_TAXONOMY_TAG] });
   return doc ? toProductTaxonomy(doc.data) : emptyTaxonomy;
 }
 

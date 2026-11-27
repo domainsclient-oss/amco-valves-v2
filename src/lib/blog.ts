@@ -293,7 +293,7 @@ export function toBlogPost(id: string, data: Raw): BlogPost {
   };
 }
 
-const cacheOptions = { revalidate: 60, tags: [BLOG_TAG] };
+const cacheOptions = { revalidate: 86400, tags: [BLOG_TAG] };
 
 /** Published posts, newest first. Returns [] if anything goes wrong. */
 export async function getPublishedBlogPosts(): Promise<BlogPost[]> {

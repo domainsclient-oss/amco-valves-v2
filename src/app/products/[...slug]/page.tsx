@@ -6,7 +6,13 @@ import { getPublishedParentPage } from "@/lib/parent-pages";
 import { seoMetadata } from "@/lib/seo";
 
 // Products added from the admin dashboard; saving or publishing there refreshes this immediately.
-export const revalidate = 60;
+export const revalidate = 86400;
+
+// No paths at build time, but each one is rendered on its first visit and then served from the
+// cache (ISR) instead of being server-rendered on every request.
+export function generateStaticParams(): { slug: string[] }[] {
+  return [];
+}
 
 // Parent pages added from the admin (Parent Pages) are single-segment addresses, e.g. /products/my-range.
 const parentPageFor = (slug: string[]) => (slug.length === 1 ? getPublishedParentPage(slug[0]) : Promise.resolve(null));

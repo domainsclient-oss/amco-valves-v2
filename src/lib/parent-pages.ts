@@ -110,7 +110,7 @@ export function resolveParentPages(saved: SavedParentPages): ParentPage[] {
 }
 
 export async function getSavedParentPages(): Promise<SavedParentPages> {
-  const doc = await getRestDoc(`${HOME_CONTENT_COLLECTION}/${PARENT_PAGES_DOC}`, { revalidate: 60, tags: [PARENT_PAGES_TAG] });
+  const doc = await getRestDoc(`${HOME_CONTENT_COLLECTION}/${PARENT_PAGES_DOC}`, { revalidate: 86400, tags: [PARENT_PAGES_TAG] });
   return doc ? toSavedParentPages(doc.data) : emptySavedParentPages;
 }
 

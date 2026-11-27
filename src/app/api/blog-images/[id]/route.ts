@@ -15,7 +15,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   return new Response(Buffer.from(image.base64, 'base64'), {
     headers: {
       'Content-Type': image.contentType,
-      'Cache-Control': 'public, max-age=31536000, immutable',
+      // s-maxage lets Vercel's CDN cache it too (max-age alone is browser-only), so the function
+      // runs about once per file instead of on every view.
+      'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable',
     },
   });
 }

@@ -9,15 +9,11 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   images: {
-    // Keep Vercel Image Optimization usage low (Hobby plan limits pause the deployment when exceeded):
-    // - one output format and one quality => one variant per width
-    // - fewer srcset widths => fewer transformations / cache writes per image
-    // - long cache TTL => site images (which never change) are not re-transformed every few hours
-    formats: ['image/webp'],
-    qualities: [75],
-    deviceSizes: [640, 828, 1080, 1200, 1920],
-    imageSizes: [32, 64, 128, 256, 384],
-    minimumCacheTTL: 2678400, // 31 days
+    // Vercel Image Optimization is switched off: on the Hobby plan its 5K transformations/month
+    // limit was being exceeded, which pauses the whole deployment. Images are served as-is from
+    // the CDN instead, so keep them small: files in /public are pre-compressed (max 1920px) and
+    // admin uploads are resized to max 1600px in the browser before saving.
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
@@ -40,6 +36,17 @@ const nextConfig: NextConfig = {
     ],
   },
   devIndicators: false,
+  // Let browsers keep /public images for 30 days instead of re-checking them on every visit
+  // (Vercel's default), which cuts CDN requests and transfer. Not `immutable`, because files
+  // keep their names when replaced.
+  async headers() {
+    return [
+      {
+        source: '/:all*(\\.jpg|\\.jpeg|\\.png|\\.webp|\\.gif|\\.svg|\\.ico)',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

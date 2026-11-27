@@ -17,7 +17,7 @@ const SLUG = "industrial-valves-for-water-treatment";
 const checklistIcons = [Droplets, Activity, Settings, Layout, Wrench];
 
 // The text is editable from the admin dashboard (saving there refreshes this page immediately).
-export const revalidate = 60;
+export const revalidate = 86400;
 
 export async function generateMetadata(): Promise<Metadata> {
   const c = await getArticleContent(SLUG, waterTreatmentDefaults);

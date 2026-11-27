@@ -139,7 +139,7 @@ export function mergeProductNavigation(
   return categoryColumns(taxonomy).map((titles) => titles.map(menuCategory).filter((c): c is MegaMenuCategory => c !== null));
 }
 
-const cacheOptions = { revalidate: 60, tags: [CUSTOM_PRODUCTS_TAG] };
+const cacheOptions = { revalidate: 86400, tags: [CUSTOM_PRODUCTS_TAG] };
 
 /** Published custom products. Returns [] if anything goes wrong. */
 export async function getPublishedCustomProducts(): Promise<CustomProduct[]> {

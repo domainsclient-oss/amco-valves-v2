@@ -42,6 +42,8 @@ interface Enquiry {
   email: string;
   phone: string;
   message: string;
+  type: string;
+  product: string;
   submittedAt: Date | null;
 }
 
@@ -64,6 +66,8 @@ function NotificationBell() {
             email: meta.email ?? '',
             phone: meta.phone ?? '',
             message: meta.message ?? '',
+            type: data.type ?? '',
+            product: meta.product ?? '',
             submittedAt: (data.submittedAt as Timestamp | undefined)?.toDate?.() ?? null,
           };
         });
@@ -121,6 +125,11 @@ function NotificationBell() {
                     </span>
                   )}
                 </div>
+                {(e.type || e.product) && (
+                  <p className="text-[11px] font-semibold text-secondary">
+                    {[e.type, e.product].filter(Boolean).join(' · ')}
+                  </p>
+                )}
                 {e.message && <p className="text-xs text-foreground/60 line-clamp-2">{e.message}</p>}
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-foreground/50">
                   {e.email && (

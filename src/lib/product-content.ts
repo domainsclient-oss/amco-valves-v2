@@ -168,7 +168,7 @@ export function resolveProductContent(defaults: ProductContent, saved: unknown):
 export async function getProductContent(slug: string, defaults: ProductContent): Promise<ProductContent> {
   if (!(await isBuiltInProductVisible(slug))) notFound();
   const doc = await getRestDoc(`${HOME_CONTENT_COLLECTION}/${productContentDocId(slug)}`, {
-    revalidate: 60,
+    revalidate: 86400,
     tags: [`product:${slug}`],
   });
   return doc ? resolveProductContent(defaults, doc.data) : defaults;

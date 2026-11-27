@@ -29,10 +29,14 @@ function Counter({ end, duration = 2000 }: { end: number; duration?: number }) {
   return <>{count}</>;
 }
 
+// The original banner is an 824 KB PNG photo (and is what the saved admin content points to);
+// serve the same picture as a ~250 KB WebP, since images are no longer optimized by Vercel.
+const optimizedHeroSrc = (src: string) => (src === "/Amco-Banner.png" ? "/Amco-Banner.webp" : src);
+
 export function Hero({ content = defaultHomeContent.hero }: { content?: HomeContent["hero"] }) {
   // Background photo (editable in the admin). Only site paths are rendered; anything else would break next/image.
   const background = content.background.src.startsWith("/") ? content.background : defaultHomeContent.hero.background;
-  const heroImage = background.src ? { imageUrl: background.src, description: background.alt, imageHint: background.hint } : null;
+  const heroImage = background.src ? { imageUrl: optimizedHeroSrc(background.src), description: background.alt, imageHint: background.hint } : null;
 
   return (
     <section className="relative min-h-[100svh] md:h-[850px] flex items-center pt-24 md:pt-20 overflow-hidden">

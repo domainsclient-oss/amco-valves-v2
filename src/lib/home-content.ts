@@ -475,7 +475,7 @@ export function resolveHomeContent(saved: unknown): HomeContent {
  */
 export async function getHomeContent(): Promise<HomeContent> {
   const doc = await getRestDoc(`${HOME_CONTENT_COLLECTION}/${HOME_CONTENT_DOC}`, {
-    revalidate: 60,
+    revalidate: 86400,
     tags: [HOME_CONTENT_TAG],
   });
   return doc ? resolveHomeContent(doc.data) : defaultHomeContent;

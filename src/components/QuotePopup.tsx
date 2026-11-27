@@ -24,6 +24,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { useFirestore, useAuth, useUser } from "@/firebase";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { signInAnonymously } from "firebase/auth";
 import { appendToGoogleSheet } from "@/app/actions/google-sheets";
 import { format } from "date-fns";
 
@@ -43,6 +46,9 @@ interface QuotePopupProps {
 export function QuotePopup({ isOpen, onOpenChange, productName }: QuotePopupProps) {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const db = useFirestore();
+  const auth = useAuth();
+  const { user } = useUser();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -60,6 +66,28 @@ export function QuotePopup({ isOpen, onOpenChange, productName }: QuotePopupProp
       // Generate precise submission timestamp
       const submissionTime = format(new Date(), "dd-MMM-yyyy hh:mm a");
 
+      // Firestore rules require a signed-in (anonymous is fine) user to create submissions.
+      if (!user) {
+        await signInAnonymously(auth);
+      }
+
+      // Saved with the contact-form enquiries so quote requests show in the admin notifications.
+      const firestorePromise = addDoc(collection(db, "contactSubmissions"), {
+        metadata: {
+          name: values.name,
+          email: values.email,
+          phone: values.phone,
+          message: values.message,
+          product: productName,
+        },
+        submittedAt: serverTimestamp(),
+        formattedTimestamp: submissionTime,
+        status: "New",
+        type: "Quote Request",
+      }).catch((error) => {
+        console.error("Firestore backup failed:", error);
+      });
+
       // Explicitly directing to the Request_quote tab with corrected "Product" key
       const result = await appendToGoogleSheet({
         "Full Name": values.name,
@@ -71,6 +99,8 @@ export function QuotePopup({ isOpen, onOpenChange, productName }: QuotePopupProp
       }, "Request_quote");
 
       if (!result.success) throw new Error(result.error);
+
+      await firestorePromise;
 
       toast({
         title: "Quote Request Sent",

@@ -1,7 +1,7 @@
 import { ProductFamilyPage, productFamilyMetadata } from "@/components/products/ProductFamilyPage";
 
 // Parent page listing this family's products; product edits in the admin refresh it within a minute.
-export const revalidate = 60;
+export const revalidate = 86400;
 
 export const generateMetadata = () => productFamilyMetadata("butterfly-valve");
 

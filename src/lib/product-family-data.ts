@@ -77,7 +77,7 @@ export async function getFamilyCards(family: ProductFamily): Promise<FamilyCard[
       const location = builtInLocation(slug);
       if (location && !isProductVisible(taxonomy, slug, location.category, location.subCategory)) return null;
       const doc = await getRestDoc(`${HOME_CONTENT_COLLECTION}/${productContentDocId(slug)}`, {
-        revalidate: 60,
+        revalidate: 86400,
         tags: [`product:${slug}`],
       });
       const content = doc ? resolveProductContent(defaults, doc.data) : defaults;
